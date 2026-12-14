@@ -1,0 +1,22 @@
+name: Build DMG
+on:
+  push:
+    branches: [harktube]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & package
+        run: ./scripts/package.sh ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HarkTube-dmg
+          path: dist/HarkTube.dmg
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.${{ github.run_number }}" dist/HarkTube.dmg --title "HarkTube 1.0.${{ github.run_number }}" --notes "Automated build" --latest

@@ -1,0 +1,8 @@
+HarkTube — نصب
+1) HarkTube را به پوشهٔ Applications بکشید.
+2) بار اول روی اپ راست‌کلیک کنید و Open را بزنید (یا System Settings › Privacy & Security › Open Anyway).
+   اگر پیام «damaged» دیدید، در Terminal بزنید:
+   xattr -dr com.apple.quarantine /Applications/HarkTube.app
+3) در تنظیمات اپ Client ID و Client Secret گوگل را وارد کنید (راهنما داخل اپ هست).
+4) در «کانال‌ها» کانال یوتیوب را وصل کنید.
+5) در «اتصال به هارک» تونل را روشن و پیام آماده را کپی و در هارک بفرستید.
